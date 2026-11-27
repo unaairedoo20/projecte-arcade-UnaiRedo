@@ -10,7 +10,7 @@ def janken():
 
     print("\n--- PEDRA, PAPER, TISORA ---")
 
-    # Selecció de la modalitat
+    
     while True:
         print("1. Primer que arribi a 3 victòries")
         print("2. Al millor de 5 rondes")
@@ -22,7 +22,7 @@ def janken():
         else:
             print("Opció incorrecta.")
 
-    # Bucle de la partida
+    
     while True:
         jugador = input("Pedra, paper o tisora? ").lower()
 
@@ -54,7 +54,7 @@ def janken():
         print("Jugador:", punts_jugador)
         print("Robot:", punts_robot)
 
-        # Comprovem si acaba la partida
+        
         if mode == "1":
             if punts_jugador == 3 or punts_robot == 3:
                 break
@@ -63,7 +63,7 @@ def janken():
             if rondes == 5:
                 break
 
-    # Resultat final
+    
     if punts_jugador > punts_robot:
         print("Has guanyat la partida!")
 
