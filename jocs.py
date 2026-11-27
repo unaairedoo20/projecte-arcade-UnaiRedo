@@ -7,12 +7,13 @@ def janken():
     punts_jugador = 0
     punts_robot = 0
     rondes = 0
+    opcions = ["pedra", "paper", "tisora"]
 
     print("\n--- PEDRA, PAPER, TISORA ---")
 
     
     while True:
-        print("1. Primer que arribi a 3 victòries")
+        print("1. Primer que arribi a 3 victories")
         print("2. Al millor de 5 rondes")
 
         mode = input("Selecciona una modalitat: ")
@@ -20,39 +21,44 @@ def janken():
         if mode == "1" or mode == "2":
             break
         else:
-            print("Opció incorrecta.")
+            print("Opcio incorrecta.")
 
     
     while True:
-        jugador = input("Pedra, paper o tisora? ").lower()
+        jugador = input("Pedra, paper o tisora? (en minuscules): ")
 
-        if jugador not in ["pedra", "paper", "tisora"]:
-            print("Jugada incorrecta.")
-            continue
+        if jugador in opcions:
 
-        jugada_robot = maquina.playing()
-        rondes += 1
+            jugada_robot = maquina.playing()
+            rondes = rondes + 1
 
-        print("El robot ha escollit:", jugada_robot)
+            print("El robot ha escollit:", jugada_robot)
 
-        if jugador == jugada_robot:
-            print("Empat!")
+            if jugador == jugada_robot:
+                print("Empat!")
 
-        elif (
-            (jugador == "pedra" and jugada_robot == "tisora")
-            or (jugador == "paper" and jugada_robot == "pedra")
-            or (jugador == "tisora" and jugada_robot == "paper")
-        ):
-            print("Has guanyat la ronda!")
-            punts_jugador += 1
+            elif jugador == "pedra" and jugada_robot == "tisora":
+                print("Has guanyat la ronda!")
+                punts_jugador = punts_jugador + 1
+
+            elif jugador == "paper" and jugada_robot == "pedra":
+                print("Has guanyat la ronda!")
+                punts_jugador = punts_jugador + 1
+
+            elif jugador == "tisora" and jugada_robot == "paper":
+                print("Has guanyat la ronda!")
+                punts_jugador = punts_jugador + 1
+
+            else:
+                print("El robot guanya la ronda!")
+                punts_robot = punts_robot + 1
+
+            print("Rondes:", rondes)
+            print("Jugador:", punts_jugador)
+            print("Robot:", punts_robot)
 
         else:
-            print("El robot guanya la ronda!")
-            punts_robot += 1
-
-        print("Rondes:", rondes)
-        print("Jugador:", punts_jugador)
-        print("Robot:", punts_robot)
+            print("Jugada incorrecta.")
 
         
         if mode == "1":
@@ -79,32 +85,40 @@ def nana():
     numero_secret = random.randint(1, 100)
     intents = 0
 
-    print("\n--- ENDEVINA EL NÚMERO ---")
-    print("Endevina un número entre 1 i 100.")
+    print("\n--- ENDEVINA EL NUMERO ---")
+    print("Endevina un numero entre 1 i 100.")
 
     while True:
+        entrada = input("Introdueix un numero: ")
+        valid = True
 
-        entrada = input("Introdueix un número: ")
+        
+        if entrada == "":
+            valid = False
 
-        if not entrada.isdecimal():
-            print("Introdueix un número vàlid.")
-            continue
+        for caracter in entrada:
+            if caracter not in "0123456789":
+                valid = False
 
-        numero = int(entrada)
+        if valid == True:
+            numero = int(entrada)
 
-        if numero < 1 or numero > 100:
-            print("El número ha d'estar entre 1 i 100.")
-            continue
+            if numero < 1 or numero > 100:
+                print("Introdueix un numero entre 1 i 100.")
 
-        intents += 1
+            else:
+                intents = intents + 1
 
-        if numero > numero_secret:
-            print("Massa alt!")
+                if numero > numero_secret:
+                    print("Massa alt!")
 
-        elif numero < numero_secret:
-            print("Massa baix!")
+                elif numero < numero_secret:
+                    print("Massa baix!")
+
+                else:
+                    print("Felicitats! Has endevinat el numero!")
+                    print("Nombre d'intents:", intents)
+                    break
 
         else:
-            print("Felicitats! Has endevinat el número!")
-            print("Nombre d'intents:", intents)
-            break
+            print("Introdueix un numero valid.")
